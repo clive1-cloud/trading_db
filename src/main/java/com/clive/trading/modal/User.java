@@ -4,23 +4,33 @@ package com.clive.trading.modal;
 import com.clive.trading.domain.USER_ROLE;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
-@Data
-
+@Table(name = "users")
+@Getter
+@Setter
 public class User {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private string fullName;
+    @Column(nullable = false)
+    private String fullName;
+
+    @Column(nullable = false, unique = true)
     private String email;
+
+    // Holds the scrambled (BCrypt) password, never the real one
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    private String Password;
+    @Column(nullable = false)
+    private String password;
 
     @Embedded
-        private  TwoFactorAuth twoFactorAuth= new TwoFactorAuth();
+    private TwoFactorAuth twoFactorAuth = new TwoFactorAuth();
 
-    private USER_ROLE role= USER_ROLE.ROLE_CUSTOMER
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private USER_ROLE role = USER_ROLE.ROLE_CUSTOMER;
 }

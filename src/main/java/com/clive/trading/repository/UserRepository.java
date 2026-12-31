@@ -1,7 +1,12 @@
 package com.clive.trading.repository;
 
-import com.clive.modal.User;
+import com.clive.trading.modal.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface UserRepository extends JpaRepository<User, Long>{
+import java.util.Optional;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByEmail(String email);
+
+    boolean existsByEmail(String email);
 }

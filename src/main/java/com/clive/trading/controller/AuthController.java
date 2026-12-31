@@ -1,32 +1,30 @@
 package com.clive.trading.controller;
 
-import com.clive.repository.UserRepository;
-import com.clive.trading.repository.UserRepository;
-import org.springframework.beans.factory.annotation.AutoWired;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.clive.trading.dto.AuthResponse;
+import com.clive.trading.dto.SigninRequest;
+import com.clive.trading.dto.SignupRequest;
+import com.clive.trading.service.AuthService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@requestMapping("/auth")
-
+@RequestMapping("/auth")
+@RequiredArgsConstructor
 public class AuthController {
-    @Autowired
-    private UserRepository userRepository;
+    private final AuthService authService;
+
     @PostMapping("/signup")
-    public ResponseEntity<User> register (User user){
+    public ResponseEntity<AuthResponse> register(@RequestBody SignupRequest request) {
+        return new ResponseEntity<>(authService.signup(request), HttpStatus.CREATED);
+    }
 
-        User newUser = new User();
-        newUser.setEmail(user.getEmail());
-        newUser.setPassword(user.getpassword());
-        newUser.setEmail(user.getEmail());
-
-        User savedUser = userRepository.save(newUser);
-
-        return new ResponseEntity<>(savedUser, HttpStatus.CREATED)
-
+    @PostMapping("/signin")
+    public AuthResponse signin(@RequestBody SigninRequest request) {
+        return authService.signin(request);
     }
 }
