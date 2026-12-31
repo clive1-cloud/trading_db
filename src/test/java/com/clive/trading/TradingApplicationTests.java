@@ -46,10 +46,6 @@ class TradingApplicationTests {
                     return ids.contains("bitcoin") ? List.of(bitcoin()) : List.of();
                 }
 
-                public Map<String, Object> details(String id) {
-                    return Map.of("id", id);
-                }
-
                 public Map<String, Object> chart(String id, int days) {
                     return Map.of("prices", List.of());
                 }
@@ -165,5 +161,6 @@ class TradingApplicationTests {
         assertEquals(50000, number(call(200, "GET", "/coins/top50", null, null), "$[0].current_price"));
         call(200, "GET", "/coins/bitcoin/chart?days=7", null, null);
         call(200, "GET", "/coins/details/bitcoin", null, null);
+        call(404, "GET", "/coins/details/no-such-coin", null, null);
     }
 }

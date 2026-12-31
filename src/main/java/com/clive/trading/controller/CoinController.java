@@ -1,8 +1,10 @@
 package com.clive.trading.controller;
 
+import com.clive.trading.config.ApiException;
 import com.clive.trading.dto.Coin;
 import com.clive.trading.service.CoinService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -30,8 +32,9 @@ public class CoinController {
     }
 
     @GetMapping({"/{coinId}", "/details/{coinId}"})
-    public Map<String, Object> details(@PathVariable String coinId) {
-        return coins.details(coinId);
+    public Coin details(@PathVariable String coinId) {
+        return coins.byIds(List.of(coinId)).stream().findFirst()
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Coin not found"));
     }
 
     @GetMapping("/{coinId}/chart")

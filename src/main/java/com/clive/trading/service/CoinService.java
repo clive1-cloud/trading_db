@@ -10,8 +10,6 @@ public interface CoinService {
 
     List<Coin> byIds(List<String> ids);
 
-    Map<String, Object> details(String coinId);
-
     Map<String, Object> chart(String coinId, int days);
 
     Map<String, Object> search(String keyword);
